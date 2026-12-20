@@ -1,6 +1,7 @@
 import argparse
 import sys
 from collections.abc import Sequence
+from typing import NoReturn
 
 import httpx
 
@@ -15,10 +16,15 @@ def ascii_output(text: str) -> str:
     )
 
 
+class ASCIIArgumentParser(argparse.ArgumentParser):
+    def error(self, message: str) -> NoReturn:
+        super().error(ascii_output(message))
+
+
 def main(
     argv: Sequence[str] | None = None, transport: httpx.BaseTransport | None = None
 ) -> int:
-    parser = argparse.ArgumentParser(prog="code-explainer", description="Explain a code snippet")
+    parser = ASCIIArgumentParser(prog="code-explainer", description="Explain a code snippet")
     parser.add_argument("code", help="Code to explain")
     args = parser.parse_args(argv)
     try:

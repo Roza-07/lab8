@@ -109,3 +109,18 @@ def test_mock_contract_and_injection() -> None:
             assert response.status_code == 200
             assert expected in response.json()["response"]
             assert response.json()["done"] is True
+
+
+def test_cli_blank_response(capsys: pytest.CaptureFixture[str]) -> None:
+    transport = httpx.MockTransport(
+        lambda request: httpx.Response(200, json={"response": " "})
+    )
+    assert main(["x"], transport) == 1
+    assert "Empty LLM response" in capsys.readouterr().err
+
+
+def test_argparse_ascii_error(capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit) as exc:
+        main(["x", "--caf\u00e9"])
+    assert exc.value.code == 2
+    assert capsys.readouterr().err.isascii()
