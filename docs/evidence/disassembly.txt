@@ -1,0 +1,52 @@
+Artifact: llm.cpython-312.pyc
+Magic: cb0d0d0a
+Header flags: 0
+Function: extract_response
+ 12           0 RESUME                   0
+
+ 13           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (data)
+             14 LOAD_GLOBAL              2 (dict)
+             24 CALL                     2
+             32 POP_JUMP_IF_TRUE        11 (to 56)
+
+ 14          34 LOAD_GLOBAL              5 (NULL + LLMError)
+             44 LOAD_CONST               1 ('Invalid LLM response')
+             46 CALL                     1
+             54 RAISE_VARARGS            1
+
+ 15     >>   56 LOAD_FAST                0 (data)
+             58 LOAD_ATTR                7 (NULL|self + get)
+             78 LOAD_CONST               2 ('response')
+             80 CALL                     1
+             88 STORE_FAST               1 (answer)
+
+ 16          90 LOAD_GLOBAL              1 (NULL + isinstance)
+            100 LOAD_FAST                1 (answer)
+            102 LOAD_GLOBAL              8 (str)
+            112 CALL                     2
+            120 POP_JUMP_IF_TRUE        11 (to 144)
+
+ 17         122 LOAD_GLOBAL              5 (NULL + LLMError)
+            132 LOAD_CONST               1 ('Invalid LLM response')
+            134 CALL                     1
+            142 RAISE_VARARGS            1
+
+ 18     >>  144 LOAD_FAST                1 (answer)
+            146 LOAD_ATTR               11 (NULL|self + strip)
+            166 CALL                     0
+            174 STORE_FAST               1 (answer)
+
+ 19         176 LOAD_FAST                1 (answer)
+            178 POP_JUMP_IF_TRUE        11 (to 202)
+
+ 20         180 LOAD_GLOBAL              5 (NULL + LLMError)
+            190 LOAD_CONST               3 ('Empty LLM response')
+            192 CALL                     1
+            200 RAISE_VARARGS            1
+
+ 21     >>  202 LOAD_FAST                1 (answer)
+            204 RETURN_VALUE
+co_consts: (None, 'Invalid LLM response', 'response', 'Empty LLM response')
+co_varnames: ('data', 'answer')
+co_names: ('isinstance', 'dict', 'LLMError', 'get', 'str', 'strip')

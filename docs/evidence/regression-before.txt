@@ -1,0 +1,18 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________________ test_blank_response_regression ________________________
+
+    def test_blank_response_regression() -> None:
+>       with pytest.raises(LLMError, match="Empty LLM response"):
+E       Failed: DID NOT RAISE <class 'app.llm.LLMError'>
+
+tests/test_lab8.py:64: Failed
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/starlette/testclient.py:37
+  /workspace/scratch/884b831c6c5a/lab8/.venv/lib/python3.12/site-packages/starlette/testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_lab8.py::test_blank_response_regression - Failed: DID NOT R...
+1 failed, 1 warning in 0.38s
