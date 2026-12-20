@@ -15,7 +15,10 @@ def extract_response(data: object) -> str:
     answer = data.get("response")
     if not isinstance(answer, str):
         raise LLMError("Invalid LLM response")
-    return answer.strip()
+    answer = answer.strip()
+    if not answer:
+        raise LLMError("Empty LLM response")
+    return answer
 
 
 def ask_local_llm(
